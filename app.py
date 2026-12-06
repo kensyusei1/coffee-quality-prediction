@@ -6,6 +6,19 @@ import pandas as pd
 # 学習済みモデルを読み込む
 model = joblib.load("models/coffee_quality_model.pkl")
 
+# 学習済みモデルからカテゴリ情報を取得
+encoder = (
+    model.named_steps["preprocessor"]
+    .named_transformers_["cat"]
+    .named_steps["encoder"]
+)
+
+species_list = encoder.categories_[0].tolist()
+country_list = encoder.categories_[1].tolist()
+region_list = encoder.categories_[2].tolist()
+variety_list = encoder.categories_[3].tolist()
+processing_list = encoder.categories_[4].tolist()
+
 # アプリのタイトル
 st.title("☕ コーヒー品質予測アプリ")
 
@@ -14,29 +27,30 @@ st.write("コーヒーの情報を入力してください。")
 # 入力フォーム
 st.header("コーヒー情報")
 
+
 species = st.selectbox(
     "コーヒーの種類",
-    ["Arabica", "Robusta"]
+    species_list
 )
 
-country = st.text_input(
+country = st.selectbox(
     "生産国",
-    "Ethiopia"
+    country_list
 )
 
-region = st.text_input(
+region = st.selectbox(
     "生産地域",
-    "Guji"
+    region_list
 )
 
-variety = st.text_input(
+variety = st.selectbox(
     "品種",
-    "Heirloom"
+    variety_list
 )
 
-processing_method = st.text_input(
+processing_method = st.selectbox(
     "精製方法",
-    "Washed"
+    processing_list
 )
 
 altitude = st.number_input(
@@ -47,10 +61,11 @@ altitude = st.number_input(
 )
 
 moisture = st.number_input(
-    "水分量",
+    "水分量（%）",
     min_value=0.0,
-    max_value=100.0,
-    value=11.0
+    max_value=28.0,
+    value=11.0,
+    step=0.1
 )
 
 category_one = st.number_input(
@@ -77,7 +92,7 @@ st.subheader("入力内容")
 st.write("生産国：", country)
 st.write("生産地域：", region)
 st.write("平均標高：", altitude)
-st.write("水分量：", moisture)
+st.write(f"水分量：{moisture:.1f}%")
 
 
 
@@ -94,7 +109,7 @@ if st.button("品質スコアを予測する"):
         "Variety": variety,
         "Processing.Method": processing_method,
         "altitude_mean_meters": altitude,
-        "Moisture": moisture,
+        "Moisture": moisture / 100,
         "Category.One.Defects": category_one,
         "Category.Two.Defects": category_two,
         "Quakers": quakers

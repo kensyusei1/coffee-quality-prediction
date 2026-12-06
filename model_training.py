@@ -134,7 +134,6 @@ print(f"Random Forest R2  : {r2:.3f}")
 
 # 13. 特徴量重要度を確認
 
-import pandas as pd
 import matplotlib.pyplot as plt
 
 # 学習済みモデルから前処理部分とRandom Forest部分を取得
@@ -178,7 +177,8 @@ plt.xlabel("Importance")
 plt.title("Top 15 Feature Importance")
 plt.tight_layout()
 
-plt.show()
+plt.savefig("feature_importance.png")
+plt.close()
 
 
 # 14. 学習済みモデルを保存
