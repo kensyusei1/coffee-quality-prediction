@@ -18,13 +18,31 @@
 
 ## 3. データセット
 
+
+## 3. データセット
+
+- データセット名：Coffee Quality Database from CQI
+- 取得元：Kaggle
+- 投稿者：volpatto
+- 元データ：Coffee Quality Institute（CQI）
+- 取得元URL：
+  https://www.kaggle.com/datasets/volpatto/coffee-quality-database-from-cqi
+- ライセンス：Open Data Commons Database Contents License（DbCL）v1.0
+- ライセンスURL：
+  https://opendatacommons.org/licenses/dbcl/1-0/
 - 前処理前のデータ数：1339件
 - 前処理後のデータ数：1338件
 - 使用する特徴量：10項目
 - 目的変数：Total.Cup.Points
 
-異常値の除去、欠損値の補完、
-カテゴリ変数のOne-Hot Encodingを実施しました。
+異常な品質スコアのレコードの除去、標高の異常値処理、
+欠損値の補完、カテゴリ変数のOne-Hot Encodingを実施しました。
+
+本アプリは機械学習の学習および研修課題を目的として作成しました。
+
+なお、元のデータセットおよび前処理済みデータは、
+本リポジトリには含めていません。
+
 
 ## 4. 機械学習モデル
 
