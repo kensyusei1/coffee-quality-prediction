@@ -18,9 +18,6 @@
 
 ## 3. データセット
 
-
-## 3. データセット
-
 - データセット名：Coffee Quality Database from CQI
 - 取得元：Kaggle
 - 投稿者：volpatto
