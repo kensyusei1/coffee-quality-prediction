@@ -110,3 +110,25 @@ if st.button("品質スコアを予測する"):
         label="予測コーヒー品質スコア",
         value=f"{prediction[0]:.2f} 点"
     )
+
+
+st.divider()
+
+st.subheader("データの出典・ライセンス")
+
+st.markdown("""
+本アプリは Coffee Quality Database from CQI の
+データを利用しています。
+
+- [データセット（Kaggle）](https://www.kaggle.com/datasets/volpatto/coffee-quality-database-from-cqi)
+- [元データのGitHub](https://github.com/jldbc/coffee-quality-database)
+- [DbCL v1.0](https://opendatacommons.org/licenses/dbcl/1-0/)
+- [ODbL v1.0](https://opendatacommons.org/licenses/odbl/1-0/)
+
+元データ提供元：Coffee Quality Institute（CQI）
+""")
+
+st.caption(
+    "本アプリは学習目的で作成しており、"
+    "予測結果の正確性を保証するものではありません。"
+)

@@ -40,6 +40,41 @@
 なお、元のデータセットおよび前処理済みデータは、
 本リポジトリには含めていません。
 
+### 元データの収集・公開情報
+
+- データ収集者：James LeDoux
+- データ収集時期：2018年1月
+- 元データ提供元：Coffee Quality Institute（CQI）
+- GitHub：https://github.com/jldbc/coffee-quality-database
+- 元リポジトリのライセンス：MIT License
+
+Kaggleで配布されているデータセットのライセンスは
+DbCL v1.0です。
+
+
+### データの出典およびライセンス
+
+本アプリは、Coffee Quality Database from CQIの
+データを利用して作成しています。
+
+- データ取得元：
+  https://www.kaggle.com/datasets/volpatto/coffee-quality-database-from-cqi
+- 元データ収集者：James LeDoux
+- 元データ提供元：Coffee Quality Institute（CQI）
+- 元リポジトリ：
+  https://github.com/jldbc/coffee-quality-database
+- 元リポジトリのライセンス：MIT License
+- データコンテンツライセンス（DbCL v1.0）：
+  https://opendatacommons.org/licenses/dbcl/1-0/
+- DbCLが参照するデータベースライセンス（ODbL v1.0）：
+  https://opendatacommons.org/licenses/odbl/1-0/
+
+データの前処理方法およびモデルの学習方法は、
+本リポジトリ内のPythonプログラムに記載しています。
+
+本アプリは教育・学習目的で作成したものであり、
+予測結果の正確性を保証するものではありません。
+
 
 ## 4. 機械学習モデル
 
